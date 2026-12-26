@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Управление акциями и отзывами салона красоты ЭКЛИПС">
+  <title>Панель администратора | ЭКЛИПС</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-eclipse.svg">
+<link rel="stylesheet" href="css/style.css">
+
+  <meta name="robots" content="noindex, follow">
+</head>
+<body>
+  <main class="admin-page wrap">
+    <div id="adminGate">
+      <h1>Вход администратора</h1>
+      <p>Чтобы открыть панель, войдите с ролью администратора.</p>
+      <a class="btn btn--solid" href="login.html">Перейти ко входу</a>
+    </div>
+    <section id="adminPanel" hidden>
+      <div class="admin-heading">
+        <div><p class="eyebrow">ЭКЛИПС</p><h1>Управление сайтом</h1></div>
+        <div class="admin-actions"><a class="btn btn--outline" href="index.html">Открыть сайт</a><button class="btn btn--solid" id="logoutButton" type="button">Выйти</button></div>
+      </div>
+      <p class="admin-note">Демонстрационная панель: изменения сохраняются в этом браузере и не синхронизируются с другими устройствами.</p>
+      <section class="admin-section" aria-labelledby="promoAdminTitle">
+        <h2 id="promoAdminTitle">Акции</h2>
+        <p class="admin-note">Для акции дня даты совпадают, для недели срок равен семи дням, для месяца — одному календарному месяцу.</p>
+        <form id="promotionForm" class="auth-form promotion-form">
+          <input type="hidden" name="id">
+          <label for="promoTitle">Название предложения</label>
+          <input id="promoTitle" name="title" type="text" maxlength="80" required>
+          <label for="promoType">Тип акции</label>
+          <select id="promoType" name="type" required>
+            <option value="day">Акция дня</option><option value="week">Акция недели</option><option value="month">Акция месяца</option>
+          </select>
+          <label for="promoDescription">Краткое описание</label>
+          <textarea id="promoDescription" name="description" maxlength="240" required></textarea>
+          <label for="promoBadge">Метка или выгода</label>
+          <input id="promoBadge" name="badge" type="text" maxlength="32" placeholder="Например, подарок к услуге" required>
+          <label for="promoImage">Ссылка на изображение</label>
+          <input id="promoImage" name="image" type="url" placeholder="https://…" required>
+          <label for="promoStart">Дата начала</label>
+          <input id="promoStart" name="start" type="date" required>
+          <label for="promoEnd">Дата окончания</label>
+          <input id="promoEnd" name="end" type="date" required>
+          <label for="promoLink">Ссылка для посетителя</label>
+          <select id="promoLink" name="link"><option value="uslugi.html">Услуги и цены</option><option value="kontakty.html">Запись и контакты</option></select>
+          <label class="promotion-publish"><input name="published" type="checkbox" checked> Опубликовать на сайте</label>
+          <div class="admin-actions"><button class="btn btn--solid" type="submit">Сохранить акцию</button><button class="btn btn--outline" id="cancelPromoEdit" type="button" hidden>Отменить редактирование</button></div>
+          <p class="auth-message" id="promoMessage" aria-live="polite"></p>
+        </form>
+        <div id="adminPromotions" class="admin-promotions" aria-live="polite"></div>
+      </section>
+      <section class="admin-section" aria-labelledby="imageSeoTitle">
+        <h2 id="imageSeoTitle">SEO изображений услуг</h2>
+        <p class="admin-note">Здесь можно изменить альтернативный текст и заголовок тематических фотографий сайта. В статической версии значения сохраняются в этом браузере.</p>
+        <form id="imageSeoForm" class="auth-form image-seo-form">
+          <label for="seoImageKey">Изображение услуги</label>
+          <select id="seoImageKey" name="key" required>
+            <option value="hair-service">Парикмахерское искусство</option>
+            <option value="cosmetology">Косметология</option>
+            <option value="spa">SPA-ритуалы</option>
+            <option value="manicure">Маникюр и педикюр</option>
+            <option value="massage">Массаж</option>
+            <option value="face-care">Уход за лицом</option>
+          </select>
+          <label for="seoImageAlt">Альтернативный текст (alt)</label>
+          <input id="seoImageAlt" name="alt" maxlength="180" required>
+          <label for="seoImageTitle">Заголовок изображения (title)</label>
+          <input id="seoImageTitle" name="title" maxlength="180" required>
+          <button class="btn btn--solid" type="submit">Сохранить SEO-данные</button>
+          <p class="auth-message" id="imageSeoMessage" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="admin-section" aria-labelledby="chatAdminTitle">
+        <h2 id="chatAdminTitle">Сообщения кабинета</h2>
+        <p class="admin-note">Демонстрационный чат для браузера, где клиент оставил сообщение.</p>
+        <div id="adminChatMessages" class="admin-reviews" aria-live="polite"></div>
+        <form id="adminChatForm" class="auth-form">
+          <label for="adminChatReply">Ответ клиенту</label>
+          <textarea id="adminChatReply" name="message" maxlength="500" required></textarea>
+          <button class="btn btn--solid" type="submit">Отправить ответ</button>
+          <p id="adminChatStatus" class="auth-message" aria-live="polite"></p>
+        </form>
+      </section>      <section class="admin-section" aria-labelledby="reviewAdminTitle">
+        <h2 id="reviewAdminTitle">Отзывы клиентов</h2>
+        <p class="admin-note">Новые отзывы также сохраняются в этом браузере. Здесь можно просмотреть и удалить пользовательские отзывы.</p>
+      <div id="adminReviews" class="admin-reviews" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+  <script src="assets/js/metrika-config.js"></script>
+<script src="js/main.js"></script><script src="assets/js/admin-chat-demo.js"></script>
+</body>
+</html>
+

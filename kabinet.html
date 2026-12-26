@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow"><meta name="description" content="Демонстрационный личный кабинет салона красоты ЭКЛИПС">
+<title>Личный кабинет | ЭКЛИПС</title><link rel="icon" type="image/svg+xml" href="assets/images/logo-eclipse.svg"><link rel="stylesheet" href="css/style.css">
+<style>
+.account-shell{max-width:1100px;margin:80px auto;padding:0 24px}.account-top{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #b99960;padding-bottom:20px}.account-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}.account-card{padding:24px;border:1px solid rgba(201,169,110,.38);background:rgba(20,19,18,.85)}.account-card h2{font:500 27px Georgia;color:#e6c785;margin:0 0 15px}.account-muted{color:#b5ada0;font-size:14px}.account-list{padding:0;list-style:none}.account-list li{padding:12px 0;border-bottom:1px solid #34312d}.service-fav{display:flex;justify-content:space-between;gap:16px;align-items:center}.service-fav button,.account-card button{background:transparent;color:#e6c785;border:1px solid #b99960;padding:8px 12px;cursor:pointer}.account-form{display:flex;gap:8px}.account-form input{min-width:0;flex:1;background:#171615;color:#fff;border:1px solid #5d5549;padding:10px}.chat-window{height:150px;overflow:auto;padding:12px;background:#111;border:1px solid #333;margin-bottom:10px}.chat-message{padding:8px 10px;margin:6px 0;background:#282622;max-width:85%}.chat-message.admin{margin-left:auto;background:#4a3d27}.account-note{margin-top:20px;padding:12px 16px;border-left:3px solid #c9a96e;background:#201e1a;color:#ccc;font-size:13px}@media(max-width:760px){.account-grid{grid-template-columns:1fr}.account-top{align-items:flex-start;flex-direction:column}}
+</style></head>
+<body><main class="account-shell">
+<div class="account-top"><div><p class="eyebrow">ЭКЛИПС</p><h1>Личный кабинет</h1><p class="account-muted" id="welcome">Демонстрационный профиль клиента</p></div><div><a class="btn" href="uslugi.html">Услуги</a> <a class="btn" href="logout.html">Выйти</a></div></div>
+<div class="account-grid">
+<section class="account-card"><h2>Мои записи</h2><p class="account-muted">Записи отображаются после подключения серверной системы бронирования.</p><ul class="account-list"><li>История заказов в этой версии пока не подключена.</li></ul></section>
+<section class="account-card"><h2>Избранные услуги</h2><ul id="favorites" class="account-list"></ul><p class="account-muted">Добавляйте услуги на странице «Услуги».</p></section>
+<section class="account-card"><h2>Купоны</h2><p><strong>WELCOME10</strong> — 10% на первое посещение, при записи до конца месяца.</p><form id="couponForm" class="account-form"><input name="code" aria-label="Код купона" placeholder="Введите код купона"><button type="submit">Проверить</button></form><p id="couponResult" class="account-muted" aria-live="polite"></p></section>
+<section class="account-card"><h2>Мои отзывы</h2><ul id="myReviews" class="account-list"></ul><p class="account-muted">Отзывы связаны с существующим учебным модулем.</p></section>
+<section class="account-card" style="grid-column:1/-1"><h2>Чат с салоном</h2><div id="chat" class="chat-window" aria-live="polite"></div><form id="chatForm" class="account-form"><input name="message" maxlength="500" required placeholder="Сообщение администратору"><button type="submit">Отправить</button></form></section>
+</div>
+<p class="account-note">Учебный макет. Данные хранятся только в localStorage этого браузера. Для реального кабинета нужны PHP/API, MySQL, серверная авторизация и модерация данных.</p>
+</main><script src="assets/js/metrika-config.js"></script><script src="js/main.js"></script><script src="assets/js/account-demo.js"></script></body></html>

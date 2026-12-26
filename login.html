@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Вход в демонстрационный кабинет салона красоты ЭКЛИПС">
+  <title>Вход в кабинет | ЭКЛИПС</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-eclipse.svg">
+<link rel="stylesheet" href="css/style.css">
+
+  <meta name="robots" content="noindex, follow">
+</head>
+<body>
+  <main class="auth-page wrap">
+    <a class="logo" href="index.html"><img class="logo__image" src="assets/images/logo-eclipse.svg" alt="Салон красоты ЭКЛИПС" width="210" height="54" decoding="async" title="Салон красоты ЭКЛИПС"></a>
+    <h1>Вход в кабинет</h1>
+    <p class="auth-intro">Войдите как клиент, чтобы оставить отзыв о завершённой услуге, или как администратор, чтобы управлять акциями и отзывами.</p>
+    <form id="authForm" class="auth-form">
+      <label for="login">Логин</label>
+      <input id="login" name="login" autocomplete="username" required>
+      <label for="password">Пароль</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="btn btn--solid" type="submit">Войти</button>
+      <p id="authMessage" class="auth-message" role="status"></p>
+      <p id="signedInMessage" class="auth-message"></p>
+    </form>
+    <div class="demo-accounts">
+      <h2>Данные для демонстрации</h2>
+      <p><strong>Клиент:</strong> client / Client2026! (завершённая парикмахерская услуга)</p>
+      <p><strong>Администратор:</strong> admin / Eclipse2026!</p>
+    </div>
+    <a href="index.html" class="auth-back">Вернуться на сайт</a>
+    <p class="demo-warning">Это статическая учебная версия. Данные входа и отзывы хранятся в браузере и не предназначены для защиты реального сайта.</p>
+  </main>
+  <script src="assets/js/metrika-config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

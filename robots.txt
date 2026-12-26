@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /kabinet.html
+Disallow: /login.html
+Disallow: /logout.html
+Disallow: /api/
+Sitemap: https://beregovskya-glitch.github.io/sitemap.xml
